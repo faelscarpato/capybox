@@ -1,0 +1,121 @@
+/* Dashboard específico para cartonagem - melhorias sugeridas */
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: auto auto 1fr;
+  gap: 1.5rem;
+  padding: 1.5rem;
+}
+
+/* Card principal - métricas de produção */
+.hero-metrics {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.metric-hero {
+  @apply metric-card;
+  background: linear-gradient(135deg, var(--primary) 0%, var(--chart-2) 100%);
+  color: white;
+  text-align: center;
+}
+
+.metric-hero__value {
+  font-size: 2.5rem;
+  font-weight: 800;
+  margin-bottom: 0.5rem;
+}
+
+.metric-hero__label {
+  font-size: 0.875rem;
+  opacity: 0.9;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Cards específicos para cartonagem */
+.production-chart {
+  grid-column: 1 / 3;
+  min-height: 300px;
+}
+
+.waste-indicator {
+  background: linear-gradient(135deg, #10b981 0%, #34d399 100%);
+  color: white;
+}
+
+.efficiency-gauge {
+  position: relative;
+}
+
+.efficiency-gauge::after {
+  content: attr(data-percentage);
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 2rem;
+  font-weight: bold;
+}
+
+/* Indicadores de status para produção */
+.status-indicators {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 1rem;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: pulse 2s infinite;
+}
+
+.status-dot--active { background: #10b981; }
+.status-dot--warning { background: #f59e0b; }
+.status-dot--error { background: #dc2626; }
+
+/* Melhorias de legibilidade */
+.chart-title {
+  font-size: 1.125rem;
+  font-weight: 600;
+  margin-bottom: 1rem;
+  color: var(--paper-ink);
+}
+
+.chart-subtitle {
+  font-size: 0.875rem;
+  color: var(--paper-muted);
+  margin-bottom: 1.5rem;
+}
+
+/* Cards de ação rápida */
+.quick-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+}
+
+.action-card {
+  @apply btn-secondary p-4 text-left;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  transition: all 200ms ease;
+}
+
+.action-card:hover {
+  background: var(--primary);
+  color: white;
+  transform: translateY(-2px);
+}
+
+.action-icon {
+  width: 24px;
+  height: 24px;
+  opacity: 0.7;
+}
